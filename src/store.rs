@@ -175,7 +175,15 @@ impl EventSourcingDb {
 
 impl EventStore for EventSourcingDb {
     const NAME: &'static str = "EventSourcingDB";
-    const CAPABILITIES: Capabilities = Capabilities { idempotent_append: true, read_backwards: true, subscribe: true };
+    const CAPABILITIES: Capabilities = Capabilities {
+        idempotent_append: true,
+        read_backwards: true,
+        subscribe: true,
+        event_id: true,
+        metadata: true,
+        content_type: true,
+        binary_data: true,
+    };
 
     /// The client does not tell the version, but every answer names it, such
     /// as "EventSourcingDB/1.3.0".
