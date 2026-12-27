@@ -77,13 +77,16 @@ The gateway shows only events of its subject and type prefix. If something else 
 
 ## Docker
 
+Every [release](https://github.com/bwaidelich/dcb-http-api-eventsourcingdb/releases) is published as an image for x86-64 and ARM:
+
 ```bash
-docker build -t dcb-http-api-eventsourcingdb .
 docker run --rm -p 127.0.0.1:8080:8080 -e DCB_HTTP_EVENTSOURCINGDB_TOKEN \
-  -e DCB_HTTP_EVENTSOURCINGDB_URL=http://host.docker.internal:3000 dcb-http-api-eventsourcingdb
+  -e DCB_HTTP_EVENTSOURCINGDB_URL=http://host.docker.internal:3000 ghcr.io/bwaidelich/dcb-http-api-eventsourcingdb
 ```
 
 On Linux, add `--add-host host.docker.internal:host-gateway` and let EventSourcingDB listen on an address the container can reach.
+
+To build it yourself, run `docker build -t dcb-http-api-eventsourcingdb .`. The licences of everything in the image are in `/usr/share/doc/dcb-http-api-eventsourcingdb`.
 
 ## Development
 
@@ -95,6 +98,8 @@ node ../dcb-http-api/conformance/src/cli.js http://127.0.0.1:8080
 ```
 
 The CI runs them against the Docker image, at the commit of the specification that `.github/workflows/ci.yml` names.
+
+To release a version, set it in `Cargo.toml` and `Cargo.lock`, and publish a GitHub release with the tag `v` and that version, such as `v0.1.0`. A workflow then builds the image.
 
 ## Licence
 
